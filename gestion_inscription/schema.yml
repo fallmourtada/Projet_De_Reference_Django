@@ -1,0 +1,885 @@
+openapi: 3.0.3
+info:
+  title: Gestion Inscription API
+  version: 1.0.0
+  description: API avec authentification JWT
+paths:
+  /api/admins/:
+    post:
+      operationId: admins_create
+      description: Endpoint pour créer un Admin
+      tags:
+      - admins
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateUser'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateUser'
+          description: ''
+  /api/annees-academiques/:
+    get:
+      operationId: annees_academiques_retrieve
+      tags:
+      - annees-academiques
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnneeAcademique'
+          description: ''
+    post:
+      operationId: annees_academiques_create
+      tags:
+      - annees-academiques
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveAnneeAcademique'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SaveAnneeAcademique'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SaveAnneeAcademique'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaveAnneeAcademique'
+          description: ''
+  /api/annees-academiques/{id}/:
+    get:
+      operationId: annees_academiques_retrieve_2
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - annees-academiques
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnneeAcademique'
+          description: ''
+    put:
+      operationId: annees_academiques_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - annees-academiques
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateAnneeAcademique'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UpdateAnneeAcademique'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UpdateAnneeAcademique'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateAnneeAcademique'
+          description: ''
+    delete:
+      operationId: annees_academiques_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - annees-academiques
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/auth/login/:
+    post:
+      operationId: auth_login_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Login'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/etudiants/:
+    get:
+      operationId: etudiants_retrieve
+      tags:
+      - etudiants
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Etudiant'
+          description: ''
+    post:
+      operationId: etudiants_create
+      tags:
+      - etudiants
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveEtudiant'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SaveEtudiant'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SaveEtudiant'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaveEtudiant'
+          description: ''
+  /api/formations/:
+    get:
+      operationId: formations_retrieve
+      tags:
+      - formations
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Formation'
+          description: ''
+    post:
+      operationId: formations_create
+      tags:
+      - formations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveFormation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SaveFormation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SaveFormation'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaveFormation'
+          description: ''
+  /api/formations/{id}/:
+    get:
+      operationId: formations_retrieve_2
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - formations
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Formation'
+          description: ''
+    put:
+      operationId: formations_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - formations
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateFormation'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UpdateFormation'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UpdateFormation'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateFormation'
+          description: ''
+    delete:
+      operationId: formations_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - formations
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/inscriptions/:
+    get:
+      operationId: inscriptions_retrieve
+      tags:
+      - inscriptions
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inscription'
+          description: ''
+    post:
+      operationId: inscriptions_create
+      tags:
+      - inscriptions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaveInscription'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SaveInscription'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SaveInscription'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaveInscription'
+          description: ''
+  /api/inscriptions/{id}/:
+    get:
+      operationId: inscriptions_retrieve_2
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - inscriptions
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inscription'
+          description: ''
+    put:
+      operationId: inscriptions_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - inscriptions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateInscription'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/UpdateInscription'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/UpdateInscription'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateInscription'
+          description: ''
+    delete:
+      operationId: inscriptions_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - inscriptions
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/schema/:
+    get:
+      operationId: schema_retrieve
+      description: |-
+        OpenApi3 schema for this API. Format can be selected via content negotiation.
+
+        - YAML: application/vnd.oai.openapi
+        - JSON: application/vnd.oai.openapi+json
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - yaml
+      - in: query
+        name: lang
+        schema:
+          type: string
+          enum:
+          - af
+          - ar
+          - ar-dz
+          - ast
+          - az
+          - be
+          - bg
+          - bn
+          - br
+          - bs
+          - ca
+          - ckb
+          - cs
+          - cy
+          - da
+          - de
+          - dsb
+          - el
+          - en
+          - en-au
+          - en-gb
+          - eo
+          - es
+          - es-ar
+          - es-co
+          - es-mx
+          - es-ni
+          - es-ve
+          - et
+          - eu
+          - fa
+          - fi
+          - fr
+          - fy
+          - ga
+          - gd
+          - gl
+          - he
+          - hi
+          - hr
+          - hsb
+          - hu
+          - hy
+          - ia
+          - id
+          - ig
+          - io
+          - is
+          - it
+          - ja
+          - ka
+          - kab
+          - kk
+          - km
+          - kn
+          - ko
+          - ky
+          - lb
+          - lt
+          - lv
+          - mk
+          - ml
+          - mn
+          - mr
+          - ms
+          - my
+          - nb
+          - ne
+          - nl
+          - nn
+          - os
+          - pa
+          - pl
+          - pt
+          - pt-br
+          - ro
+          - ru
+          - sk
+          - sl
+          - sq
+          - sr
+          - sr-latn
+          - sv
+          - sw
+          - ta
+          - te
+          - tg
+          - th
+          - tk
+          - tr
+          - tt
+          - udm
+          - uk
+          - ur
+          - uz
+          - vi
+          - zh-hans
+          - zh-hant
+      tags:
+      - schema
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/vnd.oai.openapi:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/yaml:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/vnd.oai.openapi+json:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/users/:
+    get:
+      operationId: users_retrieve
+      description: Liste tous les utilisateurs
+      tags:
+      - users
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateUser'
+          description: ''
+    post:
+      operationId: users_create
+      description: Endpoint pour créer un User simple
+      tags:
+      - users
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateUser'
+        required: true
+      security:
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateUser'
+          description: ''
+  /api/users/{id}/:
+    get:
+      operationId: users_retrieve_2
+      description: Endpoint pour voir/supprimer un User
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - users
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+    delete:
+      operationId: users_destroy
+      description: Endpoint pour voir/supprimer un User
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - users
+      security:
+      - jwtAuth: []
+      responses:
+        '204':
+          description: No response body
+components:
+  schemas:
+    AnneeAcademique:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        libelle:
+          type: string
+          maxLength: 20
+        active:
+          type: boolean
+      required:
+      - id
+      - libelle
+    CreateUser:
+      type: object
+      description: Serializer pour créer un User (Admin ou User simple)
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+          minLength: 6
+      required:
+      - email
+      - password
+    Etudiant:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nom:
+          type: string
+          maxLength: 100
+        prenom:
+          type: string
+          maxLength: 100
+        telephone:
+          type: string
+          maxLength: 20
+        email:
+          type: string
+          format: email
+          readOnly: true
+      required:
+      - email
+      - id
+      - nom
+      - prenom
+      - telephone
+    Formation:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        nom:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+      required:
+      - id
+      - nom
+    Inscription:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        date_inscription:
+          type: string
+          format: date
+          readOnly: true
+        active:
+          type: boolean
+        etudiant:
+          type: integer
+        formation:
+          type: integer
+        annee_academique:
+          type: integer
+      required:
+      - annee_academique
+      - date_inscription
+      - etudiant
+      - formation
+      - id
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - password
+    RoleEnum:
+      enum:
+      - ADMIN
+      - USER
+      - ETUDIANT
+      type: string
+      description: |-
+        * `ADMIN` - Admin
+        * `USER` - User
+        * `ETUDIANT` - Etudiant
+    SaveAnneeAcademique:
+      type: object
+      properties:
+        libelle:
+          type: string
+          maxLength: 20
+        active:
+          type: boolean
+      required:
+      - libelle
+    SaveEtudiant:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+        nom:
+          type: string
+        prenom:
+          type: string
+        telephone:
+          type: string
+      required:
+      - email
+      - nom
+      - password
+      - prenom
+      - telephone
+    SaveFormation:
+      type: object
+      properties:
+        nom:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+      required:
+      - nom
+    SaveInscription:
+      type: object
+      properties:
+        etudiant:
+          type: integer
+        formation:
+          type: integer
+        annee_academique:
+          type: integer
+        active:
+          type: boolean
+      required:
+      - annee_academique
+      - etudiant
+      - formation
+    UpdateAnneeAcademique:
+      type: object
+      properties:
+        libelle:
+          type: string
+          maxLength: 20
+        active:
+          type: boolean
+      required:
+      - libelle
+    UpdateFormation:
+      type: object
+      properties:
+        nom:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+      required:
+      - nom
+    UpdateInscription:
+      type: object
+      properties:
+        etudiant:
+          type: integer
+        formation:
+          type: integer
+        annee_academique:
+          type: integer
+        active:
+          type: boolean
+      required:
+      - annee_academique
+      - etudiant
+      - formation
+    User:
+      type: object
+      description: Serializer pour afficher les infos d'un User (sans password)
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        username:
+          type: string
+          maxLength: 150
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        date_joined:
+          type: string
+          format: date-time
+      required:
+      - email
+      - id
+      - username
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
